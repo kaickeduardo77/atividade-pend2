@@ -1,3 +1,4 @@
+
 const botao = document.getElementById("btnAdicionar");
 const input = document.getElementById("inputTarefa");
 const lista = document.getElementById("listaTarefas");
@@ -8,31 +9,45 @@ botao.addEventListener("click", function(){
     const texto = input.value;
 
     if(texto === ""){
-        mensagem.innerHTML = "Tarefa vazia!";
-        mensagem.className = "text-danger fw-bold";
+        mensagem.innerHTML = "Nenhuma Tarefa!";
+        mensagem.className = "text-danger";
     }else{
 
         const li = document.createElement("li");
-        li.className = "list-group-item d-flex justify-content-between";
+        li.className = "list-group-item";
 
-        li.innerText = texto;
+        const checkbox = document.createElement("input");
+        checkbox.type = "checkbox";
 
-        const btnRemover = document.createElement("button");
-        btnRemover.innerText = "Remover tarefa";
-        btnRemover.className = "btn btn-danger btn-sm";
+        const span = document.createElement("span");
+        span.innerText = " " + texto;
 
-        btnRemover.addEventListener("click", function(){
+        const btn = document.createElement("button");
+        btn.innerText = "Remover";
+        btn.className = "btn btn-danger btn-sm float-end";
+
+        checkbox.addEventListener("change", function(){
+            if(checkbox.checked){
+                span.style.textDecoration = "line-through";
+            }else{
+                span.style.textDecoration = "none";
+            }
+        });
+
+        btn.addEventListener("click", function(){
             li.remove();
         });
 
-        li.appendChild(btnRemover);
+        li.appendChild(checkbox);
+        li.appendChild(span);
+        li.appendChild(btn);
 
         lista.appendChild(li);
 
         input.value = "";
 
-        mensagem.innerHTML = "Tarefa adicionada com success ✅!";
-        mensagem.className = "text-success fw-bold";
+        mensagem.innerHTML = "Tarefa adicionada SUCCESS ✅!";
+        mensagem.className = "text-success";
     }
 
 });
