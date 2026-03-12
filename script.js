@@ -13,8 +13,19 @@ botao.addEventListener("click", function(){
     }else{
 
         const li = document.createElement("li");
+        li.className = "list-group-item d-flex justify-content-between";
+
         li.innerText = texto;
-        li.className = "list-group-item";
+
+        const btnRemover = document.createElement("button");
+        btnRemover.innerText = "Remover tarefa";
+        btnRemover.className = "btn btn-danger btn-sm";
+
+        btnRemover.addEventListener("click", function(){
+            li.remove();
+        });
+
+        li.appendChild(btnRemover);
 
         lista.appendChild(li);
 
